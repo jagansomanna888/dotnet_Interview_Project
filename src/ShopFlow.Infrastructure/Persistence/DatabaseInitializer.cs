@@ -34,7 +34,8 @@ public static class DatabaseInitializer
         //  * EnsureCreated builds the schema straight from the current model and knows nothing about migrations.
         //    It is only a convenience for the very first run, when the migrations folder is still empty.
         //    The two must not be mixed on the same database: after EnsureCreated, Migrate fails ("table already exists").
-        if ((await db.Database.GetMigrationsAsync(cancellationToken)).Any())
+        // GetMigrations() lists the migration classes compiled into this assembly (no database call).
+        if (db.Database.GetMigrations().Any())
         {
             logger.LogInformation("Applying EF Core migrations");
             await db.Database.MigrateAsync(cancellationToken);
