@@ -8,4 +8,7 @@ jobs:
       - uses: actions/setup-dotnet@v5
         with: { global-json-file: global.json }
       - run: dotnet restore tools/PackageCheck/PackageCheck.csproj
-      - run: dotnet list tools/PackageCheck/PackageCheck.csproj package --include-transitive | grep -iE "IdentityModel|OpenApi|Caching.Abstractions" || true
+      - run: dotnet list tools/PackageCheck/PackageCheck.csproj package --outdated
+      - run: dotnet list tools/PackageCheck/PackageCheck.csproj package --vulnerable --include-transitive
+      - run: dotnet list tools/PackageCheck/PackageCheck.csproj package --include-transitive | grep -iE "SSH.NET|Cryptography|OpenApi" || true
+      - run: dotnet package search Microsoft.OpenApi --exact-match --format json | head -60 || true
