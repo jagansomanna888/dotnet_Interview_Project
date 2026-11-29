@@ -45,6 +45,7 @@ app.UseExceptionHandler();
 // Turns bodiless 401/403/404/... responses into ProblemDetails JSON.
 app.UseStatusCodePages();
 
+// Environments (Handbook §11.6): ASPNETCORE_ENVIRONMENT = Development / Testing / Staging / Production.
 // HSTS + HTTPS redirect only for real deployments. Development and the integration-test host use plain HTTP.
 if (!app.Environment.IsDevelopment() && !app.Environment.IsEnvironment("Testing"))
 {

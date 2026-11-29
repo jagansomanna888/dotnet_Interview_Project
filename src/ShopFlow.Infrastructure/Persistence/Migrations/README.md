@@ -3,9 +3,13 @@
 This folder is where the generated migration classes live. They are **not** hand-written: EF Core compares the
 model (`AppDbContext` + `Persistence/Configurations`) with the last snapshot and generates the code.
 
-Until the first migration exists, `DatabaseInitializer.InitialiseDatabaseAsync` uses `EnsureCreated()` so the
-app runs out of the box. Once migrations exist it calls `Migrate()` instead (Handbook 14.2).
-Do not mix the two on one database: drop the dev database before switching from `EnsureCreated` to migrations.
+The first migration, **`InitialCreate`**, is already included (generated with the command below).
+Open `*_InitialCreate.cs` to see exactly which tables, columns, indexes and foreign keys EF Core creates:
+`Up()` applies the change, `Down()` reverts it. `AppDbContextModelSnapshot.cs` is EF Core's record of the
+current model; it compares against it to work out the NEXT migration.
+
+`DatabaseInitializer.InitialiseDatabaseAsync` calls `Migrate()` because migrations exist. (If you deleted
+them it would fall back to `EnsureCreated()`; never mix the two on one database – Handbook §14.2.)
 
 ## One-time tool setup
 
@@ -15,7 +19,7 @@ dotnet tool install --global dotnet-ef
 
 (`Microsoft.EntityFrameworkCore.Design` is already referenced by `ShopFlow.Api`, the startup project.)
 
-## Create the first migration
+## How InitialCreate was created (and how to add the next one)
 
 Run from the repository root:
 
