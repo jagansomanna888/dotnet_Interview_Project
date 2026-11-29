@@ -25,9 +25,17 @@ public static class ResultExtensions
     // ------------------------------------------------------------------ MVC controllers
 
     /// <summary>Failure to ProblemDetails with title = error code, detail = message.</summary>
-    public static ActionResult ToProblem(this Error error, ControllerBase controller) =>
+    public static ActionResult ToProblem(this Error error, ControllerBase controller)
+    {
         // ControllerBase.Problem uses ProblemDetailsFactory, which also adds traceId automatically.
-        controller.Problem(detail: error.Message, statusCode: error.Type.ToStatusCode(), title: error.Code);
+        var result = (ObjectResult)controller.Problem(detail: error.Message, statusCode: error.Type.ToStatusCode(), title: error.Code);
+
+        // Controllers declare [Produces("application/json")], which would otherwise override the content type.
+        // RFC 9457 says error bodies are "application/problem+json", so clients can detect them reliably.
+        result.ContentTypes.Clear();
+        result.ContentTypes.Add("application/problem+json");
+        return result;
+    }
 
     /// <summary>Success becomes 204 No Content, failure becomes ProblemDetails.</summary>
     public static ActionResult ToActionResult(this Result result, ControllerBase controller) =>
