@@ -1,0 +1,35 @@
+<!--
+  Directory.Build.props
+  ======================
+  MSBuild automatically imports this file into EVERY project below this folder.
+  Put settings here once instead of repeating them in each .csproj.
+  (Handbook §10.6 – Assemblies, NuGet and the project file)
+-->
+<Project>
+  <PropertyGroup>
+    <!-- .NET 10 is the current LTS release (3 years of support). Handbook §9 / §10.4 -->
+    <TargetFramework>net10.0</TargetFramework>
+
+    <!-- Always use the newest C# language features the SDK supports. -->
+    <LangVersion>latest</LangVersion>
+
+    <!-- Nullable reference types: string = never null, string? = may be null. Handbook §9.1 -->
+    <Nullable>enable</Nullable>
+
+    <!-- Adds common "global using" statements (System, System.Linq, System.Threading.Tasks, ...). Handbook §9.7 -->
+    <ImplicitUsings>enable</ImplicitUsings>
+
+    <!-- Generate XML docs so /// comments show up in IntelliSense and OpenAPI. -->
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <!-- CS1591 = "missing XML comment for public member". Not every member needs one. -->
+    <NoWarn>$(NoWarn);CS1591;CS1573</NoWarn>
+
+    <!-- Run the built-in .NET code analyzers. -->
+    <EnableNETAnalyzers>true</EnableNETAnalyzers>
+    <AnalysisLevel>latest-recommended</AnalysisLevel>
+
+    <!-- Keep the company / product metadata in one place. -->
+    <Company>ShopFlow</Company>
+    <Product>ShopFlow Order Management</Product>
+  </PropertyGroup>
+</Project>

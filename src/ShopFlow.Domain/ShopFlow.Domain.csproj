@@ -1,0 +1,8 @@
+<!--
+  ShopFlow.Domain – the CENTER of Clean Architecture (Handbook §18.1).
+  Holds entities, value objects, domain events and business rules.
+  It references NOTHING: no EF Core, no ASP.NET, no NuGet packages.
+  Business rules therefore never depend on databases or web frameworks.
+-->
+<Project Sdk="Microsoft.NET.Sdk">
+</Project>

@@ -1,0 +1,35 @@
+<!--
+  ShopFlow.Api – the presentation layer (Handbook §11, §12).
+  Program.cs, middleware, controllers, minimal APIs, filters, SignalR hub.
+  It references Infrastructure only to WIRE UP dependency injection (composition root).
+-->
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <PropertyGroup>
+    <!-- Lets 'dotnet user-secrets' store dev secrets outside the repo (Handbook §13.6). -->
+    <UserSecretsId>shopflow-api-dev-secrets</UserSecretsId>
+    <!-- Native container support: 'dotnet publish /t:PublishContainer' (Handbook §19.5). -->
+    <ContainerRepository>shopflow-api</ContainerRepository>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\ShopFlow.Application\ShopFlow.Application.csproj" />
+    <ProjectReference Include="..\ShopFlow.Infrastructure\ShopFlow.Infrastructure.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.OpenApi" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+    <PackageReference Include="Microsoft.Extensions.Diagnostics.HealthChecks.EntityFrameworkCore" />
+    <PackageReference Include="Asp.Versioning.Mvc" />
+    <PackageReference Include="Asp.Versioning.Mvc.ApiExplorer" />
+    <PackageReference Include="Swashbuckle.AspNetCore.SwaggerUI" />
+  </ItemGroup>
+
+  <!-- Integration tests use WebApplicationFactory<Program>, which needs to see the app's types. -->
+  <ItemGroup>
+    <InternalsVisibleTo Include="ShopFlow.Api.IntegrationTests" />
+  </ItemGroup>
+</Project>

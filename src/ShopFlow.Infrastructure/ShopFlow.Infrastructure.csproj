@@ -1,0 +1,25 @@
+<!--
+  ShopFlow.Infrastructure – implements the Application interfaces using real technology:
+  EF Core + SQL Server, Dapper, HybridCache/Redis, JWT, HttpClient + Polly resilience,
+  background workers (outbox). Handbook §18.1 table: "Infrastructure".
+-->
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="..\ShopFlow.Application\ShopFlow.Application.csproj" />
+  </ItemGroup>
+
+  <!-- Gives access to ASP.NET Core shared framework types (Identity PasswordHasher, auth, hosting). -->
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Relational" />
+    <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" />
+    <PackageReference Include="Microsoft.Extensions.Caching.Hybrid" />
+    <PackageReference Include="Microsoft.Extensions.Caching.StackExchangeRedis" />
+    <PackageReference Include="Microsoft.Extensions.Http.Resilience" />
+    <PackageReference Include="Dapper" />
+  </ItemGroup>
+</Project>

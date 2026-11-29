@@ -1,0 +1,31 @@
+## .NET build output
+bin/
+obj/
+[Dd]ebug/
+[Rr]elease/
+*.user
+*.suo
+*.userprefs
+
+## IDEs
+.vs/
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.swp
+
+## Test results / coverage
+TestResults/
+coverage*.xml
+*.coverage
+BenchmarkDotNet.Artifacts/
+
+## Secrets – never commit these (Handbook §13.6)
+*.pfx
+.env
+appsettings.*.local.json
+secrets.json
+
+## OS
+.DS_Store
+Thumbs.db

@@ -1,0 +1,19 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/ShopFlow.Domain/ShopFlow.Domain.csproj" />
+    <Project Path="src/ShopFlow.Application/ShopFlow.Application.csproj" />
+    <Project Path="src/ShopFlow.Infrastructure/ShopFlow.Infrastructure.csproj" />
+    <Project Path="src/ShopFlow.Api/ShopFlow.Api.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/ShopFlow.Domain.UnitTests/ShopFlow.Domain.UnitTests.csproj" />
+    <Project Path="tests/ShopFlow.Application.UnitTests/ShopFlow.Application.UnitTests.csproj" />
+    <Project Path="tests/ShopFlow.Api.IntegrationTests/ShopFlow.Api.IntegrationTests.csproj" />
+  </Folder>
+  <Folder Name="/samples/">
+    <Project Path="samples/ShopFlow.CSharpConcepts/ShopFlow.CSharpConcepts.csproj" />
+  </Folder>
+  <Folder Name="/benchmarks/">
+    <Project Path="benchmarks/ShopFlow.Benchmarks/ShopFlow.Benchmarks.csproj" />
+  </Folder>
+</Solution>
