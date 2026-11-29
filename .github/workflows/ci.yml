@@ -4,9 +4,11 @@ jobs:
   restore:
     runs-on: ubuntu-latest
     steps:
+      - uses: actions/checkout@v5
       - uses: actions/setup-dotnet@v5
-        with: { dotnet-version: '10.0.x' }
-      - run: |
-          for p in Microsoft.AspNetCore.OpenApi Microsoft.EntityFrameworkCore.SqlServer Microsoft.Extensions.Caching.Hybrid Microsoft.Extensions.Http.Resilience Microsoft.Extensions.TimeProvider.Testing Microsoft.OpenApi Microsoft.AspNetCore.Mvc.Testing; do
-            echo "== $p"; curl -s "https://api.nuget.org/v3-flatcontainer/$(echo $p | tr A-Z a-z)/index.json" | python3 -c "import json,sys; v=json.load(sys.stdin)['versions']; print([x for x in v if x.startswith(('10.','2.'))][-6:])"
-          done
+        with: { global-json-file: global.json }
+      - run: dotnet restore tools/PackageCheck/PackageCheck.csproj
+      - run: dotnet list tools/PackageCheck/PackageCheck.csproj package --vulnerable --include-transitive
+      - run: dotnet nuget why tools/PackageCheck/PackageCheck.csproj System.Security.Cryptography.Xml || true
+      - run: dotnet nuget why tools/PackageCheck/PackageCheck.csproj Microsoft.OpenApi || true
+      - run: dotnet nuget why tools/PackageCheck/PackageCheck.csproj SSH.NET || true
