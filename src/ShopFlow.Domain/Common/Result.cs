@@ -59,6 +59,9 @@ public class Result
     public static Result Failure(Error error) => new(false, error);
     public static Result<T> Success<T>(T value) => new(value, true, Error.None);
     public static Result<T> Failure<T>(Error error) => new(default, false, error);
+
+    // Lets a command handler write "return Error.NotFound(...);" when it returns a plain Result.
+    public static implicit operator Result(Error error) => Failure(error);
 }
 
 /// <summary>A result that carries a value when it succeeds. Generic class (Handbook §4.3).</summary>
