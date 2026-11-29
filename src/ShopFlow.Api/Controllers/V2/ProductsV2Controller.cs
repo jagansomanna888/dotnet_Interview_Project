@@ -37,9 +37,13 @@ public sealed class ProductsV2Controller(ISender sender) : ControllerBase
         var result = await sender.SendAsync(new GetProductByIdQuery(id), cancellationToken);
 
         // Map the v1 DTO to the richer v2 response. Invariant culture keeps "1,234.50" the same on every server.
-        return result.ToActionResult(this, p => Ok(new ProductV2Response(
+        if (result.IsFailure)
+            return result.Error.ToProblem(this);
+
+        var p = result.Value;
+        return Ok(new ProductV2Response(
             p.Id, p.Name, p.Sku, p.Category, p.Description, p.Price, p.Currency, p.StockQuantity, p.RowVersion,
             InStock: p.StockQuantity > 0,
-            DisplayPrice: string.Create(CultureInfo.InvariantCulture, $"{p.Currency} {p.Price:N2}"))));
+            DisplayPrice: string.Create(CultureInfo.InvariantCulture, $"{p.Currency} {p.Price:N2}")));
     }
 }
