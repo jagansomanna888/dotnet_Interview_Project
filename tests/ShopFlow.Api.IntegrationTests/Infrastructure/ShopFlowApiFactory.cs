@@ -109,11 +109,11 @@ public sealed class ShopFlowApiFactory : WebApplicationFactory<Program>, IAsyncL
             Action<Microsoft.AspNetCore.Builder.IApplicationBuilder> next) =>
             app =>
             {
-                app.Use(async (context, nextMiddleware) =>
+                app.Use(nextMiddleware => context =>
                 {
                     var n = Interlocked.Increment(ref _counter);
                     context.Connection.RemoteIpAddress = new IPAddress(new byte[] { 10, (byte)(n >> 16), (byte)(n >> 8), (byte)n });
-                    await nextMiddleware();
+                    return nextMiddleware(context);
                 });
                 next(app);
             };
