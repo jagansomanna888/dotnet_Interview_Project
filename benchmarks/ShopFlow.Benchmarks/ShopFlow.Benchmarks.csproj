@@ -1,6 +1,6 @@
 <!--
   ShopFlow.Benchmarks – micro-benchmarks with BenchmarkDotNet (Handbook §16.3 "Measuring before optimising").
-  Run in Release mode only:  dotnet run -c Release --project benchmarks/ShopFlow.Benchmarks
+  Run in Release mode only (see README): dotnet run -c Release, from this folder.
 -->
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
