@@ -1,0 +1,18 @@
+<!--
+  ShopFlow.Benchmarks – micro-benchmarks with BenchmarkDotNet (Handbook §16.3 "Measuring before optimising").
+  Run in Release mode only:  dotnet run -c Release --project benchmarks/ShopFlow.Benchmarks
+-->
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <IsPackable>false</IsPackable>
+    <!-- Benchmark classes must be public and non-sealed for BenchmarkDotNet to generate code. -->
+    <NoWarn>$(NoWarn);CA1822;CA1515;CA1852</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="BenchmarkDotNet" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\ShopFlow.Domain\ShopFlow.Domain.csproj" />
+  </ItemGroup>
+</Project>

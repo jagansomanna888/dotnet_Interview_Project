@@ -1,0 +1,53 @@
+# Local development stack for ShopFlow: SQL Server, Redis and the API.
+# Start everything:  docker compose up --build
+services:
+  sqlserver:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_SA_PASSWORD: "Your_strong_password123"   # dev only; never commit real passwords
+    ports:
+      - "1433:1433"
+    volumes:
+      - sqlserver-data:/var/opt/mssql   # keeps the database when the container is recreated
+    healthcheck:
+      # -C trusts the container's self-signed certificate (tools18 encrypts by default)
+      test: ["CMD-SHELL", "/opt/mssql-tools18/bin/sqlcmd -C -S localhost -U sa -P \"$$MSSQL_SA_PASSWORD\" -Q \"SELECT 1\" || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 20s
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  api:
+    build:
+      context: .
+      dockerfile: src/ShopFlow.Api/Dockerfile
+    ports:
+      - "8080:8080"   # the container listens on 8080 (non-root images cannot bind port 80) - Handbook §19.5
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      # Handbook §11.4 - configuration override: environment variables beat appsettings.json.
+      # A double underscore "__" stands for the ":" separator, so ConnectionStrings__Database
+      # overrides the key ConnectionStrings:Database. (":" is not allowed in env var names on Linux.)
+      ConnectionStrings__Database: "Server=sqlserver,1433;Database=ShopFlow;User Id=sa;Password=Your_strong_password123;TrustServerCertificate=True"
+      ConnectionStrings__Redis: "redis:6379"
+    depends_on:
+      # condition: service_healthy waits until the healthcheck passes.
+      # The default (service_started) only waits for the process to start, which is too early for SQL Server.
+      sqlserver:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+volumes:
+  sqlserver-data:

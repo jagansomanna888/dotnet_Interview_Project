@@ -1,0 +1,29 @@
+<!--
+  Integration tests: start the REAL API in memory with WebApplicationFactory<Program> and talk to a
+  REAL SQL Server running in Docker (Testcontainers). Handbook §17.1, §17.3.
+  Requires Docker on the machine running the tests (GitHub Actions ubuntu runners have it).
+-->
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+    <NoWarn>$(NoWarn);CA1707;CA2007;CS1591;CA1515;CA1001</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Using Include="Xunit" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" />
+    <PackageReference Include="xunit" />
+    <PackageReference Include="xunit.runner.visualstudio" />
+    <PackageReference Include="coverlet.collector" />
+    <PackageReference Include="Microsoft.AspNetCore.Mvc.Testing" />
+    <PackageReference Include="Testcontainers.MsSql" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\ShopFlow.Api\ShopFlow.Api.csproj" />
+  </ItemGroup>
+</Project>

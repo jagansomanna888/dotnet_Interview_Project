@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Handbook §10.6 - the project file. Target framework, Nullable, ImplicitUsings come from the
+       repo-level Directory.Build.props. This sample uses NO NuGet packages. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <!-- Handbook §10.3 - unsafe code (raw pointers) is switched off; we use Span/stackalloc instead. -->
+    <AllowUnsafeBlocks>false</AllowUnsafeBlocks>
+    <RootNamespace>ShopFlow.CSharpConcepts</RootNamespace>
+    <!-- Demo code intentionally shows "bad" patterns (e.g. unused values, async void in comments). -->
+    <NoWarn>$(NoWarn);CA1822;CA1859;CA1812;CA1861;CA1707;CA2201;CA1031</NoWarn>
+  </PropertyGroup>
+
+</Project>

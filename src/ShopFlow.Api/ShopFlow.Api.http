@@ -1,0 +1,83 @@
+### ShopFlow API sample requests – VS Code "REST Client" extension or Visual Studio .http editor.
+### Start the API first:  dotnet run --project src/ShopFlow.Api --launch-profile http
+
+@baseUrl = http://localhost:5080
+@token = paste-the-accessToken-from-the-login-response-here
+
+### 1. Log in as the seeded customer (copy "accessToken" from the response into @token above)
+POST {{baseUrl}}/api/v1/auth/login
+Content-Type: application/json
+
+{
+  "email": "customer@shopflow.local",
+  "password": "Customer@12345"
+}
+
+### 2. Who am I?
+GET {{baseUrl}}/api/v1/auth/me
+Authorization: Bearer {{token}}
+
+### 3. List products (public) – filter, sort, page
+GET {{baseUrl}}/api/v1/products?search=&sortBy=price&descending=true&page=1&pageSize=5
+
+### 4. Get one product (replace the id with one from step 3). v1 shape:
+GET {{baseUrl}}/api/v1/products/00000000-0000-0000-0000-000000000000
+
+### 5. Same product, v2 shape (adds inStock + displayPrice)
+GET {{baseUrl}}/api/v2/products/00000000-0000-0000-0000-000000000000
+
+### 6. Price converted to USD
+GET {{baseUrl}}/api/v1/products/00000000-0000-0000-0000-000000000000/price?currency=USD
+
+### 7. Place an order (needs the Customer token; replace productId with a real id)
+POST {{baseUrl}}/api/v1/orders
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "items": [
+    { "productId": "00000000-0000-0000-0000-000000000000", "quantity": 2 }
+  ],
+  "shippingAddress": {
+    "line1": "12 MG Road",
+    "city": "Bengaluru",
+    "state": "Karnataka",
+    "postalCode": "560001",
+    "country": "India"
+  },
+  "discountCode": "FESTIVE10"
+}
+
+### 8. Pay the order (replace the order id with the one returned in step 7)
+POST {{baseUrl}}/api/v1/orders/00000000-0000-0000-0000-000000000000/pay
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "provider": "fakepay" }
+
+### 9. My orders as an infinite-scroll feed
+GET {{baseUrl}}/api/v1/orders/feed?pageSize=10
+Authorization: Bearer {{token}}
+
+### 10. Manager login (South region) – use this token for ship + reports
+POST {{baseUrl}}/api/v1/auth/login
+Content-Type: application/json
+
+{
+  "email": "manager.south@shopflow.local",
+  "password": "Manager@12345"
+}
+
+### 11. Ship an order (Manager/Admin; manager must be in the order's region, otherwise 403)
+POST {{baseUrl}}/api/v1/orders/00000000-0000-0000-0000-000000000000/ship
+Authorization: Bearer {{token}}
+
+### 12. Report: sales by region (cached 60 s)
+GET {{baseUrl}}/api/v1/reports/sales-by-region?year=2026
+Authorization: Bearer {{token}}
+
+### 13. Health checks
+GET {{baseUrl}}/health/live
+
+###
+GET {{baseUrl}}/health/ready

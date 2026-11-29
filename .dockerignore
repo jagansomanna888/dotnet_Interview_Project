@@ -1,0 +1,19 @@
+# Keep the Docker build context small and avoid copying host build output into the image.
+**/bin/
+**/obj/
+.git/
+.gitignore
+.vs/
+.vscode/
+.idea/
+**/TestResults/
+**/*.user
+**/node_modules/
+**/.env
+docker-compose*.yml
+Dockerfile*
+# Markdown is not needed in the image
+*.md
+# but sql/ and docs are not needed either
+sql/
+docs/
