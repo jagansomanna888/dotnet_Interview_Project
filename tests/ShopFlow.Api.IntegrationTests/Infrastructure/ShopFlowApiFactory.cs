@@ -49,9 +49,7 @@ public sealed class ShopFlowApiFactory : WebApplicationFactory<Program>, IAsyncL
     private const string DatabaseName = "ShopFlowTests";
 
     // Pinned to the same major version as production-like environments; "2022-latest" is a moving tag within SQL Server 2022.
-    private readonly MsSqlContainer _sqlServer = new MsSqlBuilder()
-        .WithImage("mcr.microsoft.com/mssql/server:2022-latest")
-        .Build();
+    private readonly MsSqlContainer _sqlServer = new MsSqlBuilder("mcr.microsoft.com/mssql/server:2022-latest").Build();
 
     // One login per seeded user for the whole test run (cached tokens). See ApiClientExtensions.
     internal ConcurrentDictionary<SeededUser, Lazy<Task<AuthResponse>>> LoginCache { get; } = new();

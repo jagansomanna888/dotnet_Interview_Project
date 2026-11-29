@@ -57,3 +57,5 @@ dotnet_diagnostic.CA1852.severity = none
 dotnet_diagnostic.CA2201.severity = suggestion
 dotnet_diagnostic.CA1303.severity = none
 dotnet_diagnostic.CA1860.severity = suggestion
+dotnet_diagnostic.CA1873.severity = none   # LoggerMessage-style optimisation; structured logging is already used
+dotnet_diagnostic.CA1861.severity = none   # constant arrays in tests are fine

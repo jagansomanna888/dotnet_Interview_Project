@@ -1,7 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 using ShopFlow.Domain.Users;
-using EmailAddress = ShopFlow.Domain.ValueObjects.Email;   // alias: namespace ShopFlow.Infrastructure.Email would hide the type name
+using EmailAddress = ShopFlow.Domain.ValueObjects.Email;   // using alias (Handbook §9.7): a clear local name for the Email value object
 
 namespace ShopFlow.Infrastructure.Persistence.Configurations;
 

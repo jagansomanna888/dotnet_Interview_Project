@@ -5,7 +5,7 @@ using ShopFlow.Application.Abstractions.Services;
 using ShopFlow.Domain.Products;
 using ShopFlow.Domain.Users;
 using ShopFlow.Domain.ValueObjects;
-using EmailAddress = ShopFlow.Domain.ValueObjects.Email;   // alias: namespace ShopFlow.Infrastructure.Email would hide the type name
+using EmailAddress = ShopFlow.Domain.ValueObjects.Email;   // using alias (Handbook §9.7): a clear local name for the Email value object
 
 namespace ShopFlow.Infrastructure.Persistence;
 

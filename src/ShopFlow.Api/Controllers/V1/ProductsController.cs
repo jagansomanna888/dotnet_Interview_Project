@@ -21,7 +21,6 @@ namespace ShopFlow.Api.Controllers.V1;
 [ApiVersion("1.0")]
 [Route("api/v{version:apiVersion}/[controller]")] // -> api/v1/products
 [EnableRateLimiting(ServiceCollectionExtensions.ApiRateLimitPolicy)]
-[Produces("application/json")]
 public sealed class ProductsController(ISender sender) : ControllerBase
 {
     /// <summary>Lists products with filtering, sorting and offset paging.</summary>

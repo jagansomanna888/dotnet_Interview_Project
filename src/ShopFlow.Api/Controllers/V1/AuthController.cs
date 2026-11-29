@@ -24,7 +24,6 @@ namespace ShopFlow.Api.Controllers.V1;
 [ApiVersion("1.0")]
 [Route("api/v{version:apiVersion}/[controller]")] // -> api/v1/auth
 [EnableRateLimiting(ServiceCollectionExtensions.AuthRateLimitPolicy)] // 10 requests/minute per IP (brute-force protection)
-[Produces("application/json")]
 public sealed class AuthController(ISender sender) : ControllerBase
 {
     /// <summary>Creates a new Customer account and signs it in.</summary>

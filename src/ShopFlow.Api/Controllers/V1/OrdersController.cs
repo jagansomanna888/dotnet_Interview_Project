@@ -28,7 +28,6 @@ namespace ShopFlow.Api.Controllers.V1;
 [Authorize]                                        // default: any authenticated user; actions tighten it with policies
 [ServiceFilter(typeof(AuditActionFilter))]
 [EnableRateLimiting(ServiceCollectionExtensions.ApiRateLimitPolicy)]
-[Produces("application/json")]
 public sealed class OrdersController(ISender sender, IAuthorizationService authorizationService) : ControllerBase
 {
     /// <summary>Places an order for the signed-in customer. Returns 201 and a Location header.</summary>

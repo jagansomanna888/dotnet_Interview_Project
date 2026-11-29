@@ -10,7 +10,7 @@ using ShopFlow.Application.Abstractions.Queries;
 using ShopFlow.Application.Abstractions.Services;
 using ShopFlow.Infrastructure.Authentication;
 using ShopFlow.Infrastructure.Caching;
-using ShopFlow.Infrastructure.Email;
+using ShopFlow.Infrastructure.Notifications;
 using ShopFlow.Infrastructure.ExternalApis;
 using ShopFlow.Infrastructure.Outbox;
 using ShopFlow.Infrastructure.Payments;

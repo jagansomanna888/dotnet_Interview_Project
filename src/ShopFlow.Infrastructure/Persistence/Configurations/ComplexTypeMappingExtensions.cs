@@ -53,7 +53,7 @@ internal static class ComplexTypeMappingExtensions
     /// <summary>Maps an <see cref="Address"/> record to the columns <c>{prefix}_Line1 … {prefix}_Country</c>.</summary>
     public static EntityTypeBuilder<TEntity> MapAddress<TEntity>(
         this EntityTypeBuilder<TEntity> builder,
-        Expression<Func<TEntity, Address>> property,
+        Expression<Func<TEntity, Address?>> property,
         string columnPrefix)
         where TEntity : class
     {

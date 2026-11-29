@@ -11,7 +11,7 @@ namespace ShopFlow.Application.Common.Messaging;
 /// <remarks>
 /// <para><b>The problem it solves.</b> <c>SendAsync&lt;TResponse&gt;(IRequest&lt;TResponse&gt; request)</c> only knows the
 /// response type at compile time. The handler we need is <c>IRequestHandler&lt;TRequest, TResponse&gt;</c>, where
-/// <c>TRequest</c> is the RUNTIME type of <paramref name="request"/> (e.g. <c>PlaceOrderCommand</c>).
+/// <c>TRequest</c> is the RUNTIME type of the request (e.g. <c>PlaceOrderCommand</c>).
 /// C# generics are fixed at compile time, so we must build the closed generic type at runtime with
 /// <b>reflection</b> (<c>MakeGenericType</c>, Handbook §10.7).</para>
 /// <para><b>Why cache.</b> Reflection is slow. We do it ONCE per request type and keep the created wrapper in a

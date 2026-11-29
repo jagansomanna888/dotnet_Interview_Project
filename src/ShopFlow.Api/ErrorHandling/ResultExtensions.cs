@@ -30,8 +30,8 @@ public static class ResultExtensions
         // ControllerBase.Problem uses ProblemDetailsFactory, which also adds traceId automatically.
         var result = (ObjectResult)controller.Problem(detail: error.Message, statusCode: error.Type.ToStatusCode(), title: error.Code);
 
-        // Controllers declare [Produces("application/json")], which would otherwise override the content type.
         // RFC 9457 says error bodies are "application/problem+json", so clients can detect them reliably.
+        // (Do not add [Produces("application/json")] to controllers: that result filter would overwrite this.)
         result.ContentTypes.Clear();
         result.ContentTypes.Add("application/problem+json");
         return result;

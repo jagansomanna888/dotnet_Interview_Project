@@ -24,7 +24,6 @@ namespace ShopFlow.Api.Controllers.V2;
 [ApiVersion("2.0")]
 [Route("api/v{version:apiVersion}/products")]
 [EnableRateLimiting(ServiceCollectionExtensions.ApiRateLimitPolicy)]
-[Produces("application/json")]
 public sealed class ProductsV2Controller(ISender sender) : ControllerBase
 {
     /// <summary>Gets one product, including <c>inStock</c> and a ready-to-show <c>displayPrice</c>.</summary>

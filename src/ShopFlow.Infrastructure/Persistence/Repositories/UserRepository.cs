@@ -3,7 +3,7 @@ using ShopFlow.Application.Abstractions.Persistence;
 using ShopFlow.Domain.Users;
 using ShopFlow.Domain.ValueObjects;
 
-// The namespace ShopFlow.Infrastructure.Email (the e-mail sender folder) hides the type name "Email" here, so we use an alias.
+// A "using alias" gives the Email value object a clear local name (Handbook §9.7).
 using EmailAddress = ShopFlow.Domain.ValueObjects.Email;
 
 namespace ShopFlow.Infrastructure.Persistence.Repositories;

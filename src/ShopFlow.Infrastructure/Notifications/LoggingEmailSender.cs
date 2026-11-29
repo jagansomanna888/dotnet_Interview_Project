@@ -1,7 +1,7 @@
 using Microsoft.Extensions.Logging;
 using ShopFlow.Application.Abstractions.Services;
 
-namespace ShopFlow.Infrastructure.Email;
+namespace ShopFlow.Infrastructure.Notifications;
 
 /// <summary>
 /// Development implementation of <see cref="IEmailSender"/>: instead of sending a mail it WRITES it to the log.
